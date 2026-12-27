@@ -67,7 +67,8 @@ class CustomCollector(object):
                                             'server', 'period', 'sabnzbd_instance'])
                 for server, metrics in server_stats['servers'].items():
                     for metric, val in metrics.items():
-                        if metric != 'daily' and metric != 'articles_tried' and metric != 'articles_success':
+                        # Besides the totals there are tables by day (daily, articles_tried and others that vary by version).
+                        if isinstance(val, (int, float)):
                             server_dwn.add_metric(
                                 [server, metric, base_url], val)
                 yield server_dwn
